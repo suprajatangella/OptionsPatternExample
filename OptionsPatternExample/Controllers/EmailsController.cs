@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OptionsPatternExample.Models;
 using OptionsPatternExample.Service;
 
 namespace OptionsPatternExample.Controllers
@@ -22,11 +23,11 @@ namespace OptionsPatternExample.Controllers
         }
 
         [HttpPost]
-        public IActionResult SendEmailConfirmed()
+        public IActionResult SendEmail(Email email)
         {
-            _emailService.SendEmail("mounika.chittemsetty@gmail.com", "Test", "Options Pattern Example");
+            _emailService.SendEmail(email.To, email.Subject, email.Body);
             ViewBag.Message = "Email sent successfully!";
-            return View("Index");
+            return View(nameof(Index));
         }
     }
 }
